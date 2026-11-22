@@ -1,3 +1,4 @@
+
 //STEPPER STUFF
 #include <AccelStepper.h>
 #define N1 2  // 1N1
@@ -5,7 +6,8 @@
 #define N3 4  // 1N3
 #define N4 12 // 1N4
 #define stepsPerRev 4096
-#define stepsPerIndex 512
+double spi = stepsPerRev / 12;
+#define stepsPerIndex spi
 double targetIndex = 0;
 AccelStepper theStepper(AccelStepper::HALF4WIRE, N1,N2,N3,N4);
 bool ALIGNED = false;
@@ -14,7 +16,7 @@ int indexToSteps(float index){
   return floor(index*stepsPerIndex);
 }
 
-float stepsToIndex(int steps){
+float stepsToIndex(float steps){
   float indexPerStep = float(steps)/stepsPerIndex;
   return indexPerStep;
 }
@@ -55,7 +57,6 @@ void loop() {
     targetIndex += 1;
     ALIGNED = false;
   }
-  delay(100);
 }
 
 
